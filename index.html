@@ -1,0 +1,195 @@
+<html>
+    <body>
+        <head>
+        <title></title>
+        <link rel = "stylesheet" href = "style.css"/>
+        </head>
+        <main>
+            <canvas id="ideal-snow"></canvas>
+
+<script>
+  (() => {
+    const c = document.getElementById('ideal-snow'), ctx = c.getContext('2d');
+    let w, h, flakes = [];
+
+    function resize() {
+      w = c.width = window.innerWidth;
+      h = c.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const count = Math.min(140, Math.floor((w * h) / 8500));
+    const symbols = ['❄', '❅', '❆'];
+
+    for (let i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * 14 + 12, // Крупные снежинки (12–26px)
+        s: Math.random() * 1.4 + 0.7,
+        d: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+        char: symbols[Math.floor(Math.random() * symbols.length)]
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let f of flakes) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.font = `bold ${f.size}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Чёткая тёмная обводка, чтобы снег был виден даже на белом фоне
+        ctx.strokeStyle = 'rgba(10, 30, 60, 0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeText(f.char, 0, 0);
+
+        // Ярко-белая заливка с ледяным свечением
+        ctx.shadowColor = '#70d6ff';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(f.char, 0, 0);
+        ctx.restore();
+
+        f.y += f.s;
+        f.d += 0.015;
+        f.x += Math.sin(f.d) * 0.7;
+        f.rot += f.rotSpeed;
+
+        if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+        if (f.x > w + 20) { f.x = -20; }
+        if (f.x < -20) { f.x = w + 20; }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+</script>
+
+            <nav class="menu">
+          <a href="#fireworks" >Почему люди взрывают фейерверки</a>
+          <a href="#advent">Про адвент-календарь</a>
+          <a href="#where">Где празднуют новый год?</a>
+          <a href="#wishes">Всем желаю успеха на Новый год</a>
+          <a href="#soon">Люди скоро Новый год</a>
+             </nav>
+            <h1>🎄✨Как празднуют новый год?🎄✨</h1>
+            <p>Новый год — один из самых ярких зимних праздников, который в России и большинстве стран мира отмечают в ночь с 31 декабря на 1 января.</p>
+            <img src="https://www.calend.ru/img/Articles/2024/НГ/238000555.jpg" width="600px"/>
+            <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeocwYFOVuILbHl1W9xaWzjn6y4C2lFxfmtfDAsmxLBXDCSyj4AH6b8t51uCE" width = "600px" height="430px"/>
+
+            <h2 id="fireworks">🎆✨Почему люди взрывают фейерверки🎆✨</h2>
+            <p>Люди запускают фейерверки на Новый год, чтобы отпугнуть злых духов, символически попрощаться со старым годом и ярко встретить новый этап жизни.</p>
+            <img src = "https://www.bb-salut.ru/fon/enc/new_year_fireworks.jpg"/>
+            <img src = "https://c.files.bbci.co.uk/0B9B/production/_105017920_hi051391821.jpg" width = "600" height="450">
+            <h3 id="advent">🎁На Новый год люди дарят друг другу адвент-календарь, там бывают разные сюрпризы.</h3>
+            <img src = "https://photobooth.cdn.sports.ru/preset/post/5/ab/dc6ab229c43029abece5d4ee07221.jpeg?f=webp&q=90&s=2x&w=730" width="1200" height="750"/>
+            <table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <tr>
+        <th>🎁 Идея подарка</th>
+        <th>👤 Кому подойдёт</th>
+        <th>✨ Новогоднее настроение</th>
+    </tr>
+    <tr>
+        <td>Адвент-календарь со сладостями</td>
+        <td>Детям и сладкоежкам</td>
+        <td>Сюрприз каждый день до 31 декабря</td>
+    </tr>
+    <tr>
+        <td>Тёплый плед и кружка с оленями</td>
+        <td>Родителям, бабушке и дедушке</td>
+        <td>Уютные зимние вечера с какао</td>
+    </tr>
+    <tr>
+        <td>Настольная игра для компании</td>
+        <td>Друзьям и всей семье</td>
+        <td>Весёлый смех в новогоднюю ночь</td>
+    </tr>
+    <tr>
+        <td>Бенгальские огни и хлопушки</td>
+        <td>Всем гостям праздника</td>
+        <td>Яркие фотографии под бой курантов</td>
+    </tr>
+</table>
+        <div style="text-align:center;font-family:sans-serif">
+  <div>▼</div>
+  <canvas id="ny-wheel" width="300" height="300"></canvas><br>
+  <button id="ny-btn">🎄 Крутить</button>
+  <div id="ny-res" style="font-weight:bold;margin-top:8px"></div>
+</div>
+
+<script>
+  const c = document.getElementById('ny-wheel'), x = c.getContext('2d'),
+        b = document.getElementById('ny-btn'), r = document.getElementById('ny-res'),
+        p = [
+          { t: 'Подарок 🎁', c: '#c1121f' },
+          { t: 'Мандарины 🍊', c: '#2b9348' },
+          { t: 'Скидка 25%', c: '#d4a373' },
+          { t: 'Суперприз ⭐', c: '#0077b6' },
+          { t: 'Сюрприз 🎅', c: '#9b2226' },
+          { t: 'Бонус 2027 🎉', c: '#1b4332' }
+        ],
+        arc = 2 * Math.PI / p.length;
+  let ang = 0, sp = false;
+
+  function draw() {
+    x.clearRect(0, 0, 300, 300);
+    for (let i = 0; i < p.length; i++) {
+      let s = ang + i * arc;
+      x.beginPath(); x.moveTo(150, 150); x.arc(150, 150, 145, s, s + arc);
+      x.fillStyle = p[i].c; x.fill(); x.strokeStyle = '#ffd700'; x.stroke();
+      x.save(); x.translate(150, 150); x.rotate(s + arc / 2);
+      x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = 'bold 14px sans-serif';
+      x.fillText(p[i].t, 130, 5); x.restore();
+    }
+  }
+  draw();
+
+  b.onclick = () => {
+    if (sp) return; sp = true; b.disabled = true; r.textContent = '';
+    let spd = Math.random() * 0.25 + 0.35;
+    let t = setInterval(() => {
+      ang += spd; spd *= 0.985; draw();
+      if (spd < 0.002) {
+        clearInterval(t); sp = false; b.disabled = false;
+        let idx = Math.floor(((270 - (ang * 180 / Math.PI) % 360 + 360) % 360) / (360 / p.length));
+        r.textContent = '🎅 Выпало: ' + p[idx].t;
+      }
+    }, 16);
+  };
+</script>
+
+            <h3 id="where">🎅❄️Где празднуют новый год?❄️🎅</h3>
+            <p>Новый год празднуют по всему миру: дома в кругу семьи, на главных городских площадях у огромных нарядных ёлок, на заснеженных горнолыжных курортах и даже на тёплом морском побережье. В России главные гулянья проходят на Красной площади в Москве, Дворцовой площади в Санкт-Петербурге и на центральной площади в Грозном.</p>
+            <img src = "https://www.grozny-inform.ru/LoadedImages/2026/12/25/WhatsApp_Image_2026-12-25_at_12.30.28_w900_h600.jpg" width = "500px" height="400"/>
+            <img src = "https://grozny.tv/storage/images/2c5cc736edd7ffdd.jpeg" width="675"/>
+
+            <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A326661921&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
+
+            </iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;">
+
+                <a href="https://soundcloud.com/parismusicmusic" title="Paris Music" target="_blank" style="color: #cccccc; text-decoration: none;">Paris Music</a> 
+
+                 <a href="https://soundcloud.com/parismusicmusic/last-christmas-originally-1" title="Last Christmas (Originally Performed By Wham)" target="_blank" style="color: #cccccc; text-decoration: none;">Last Christmas (Originally Performed By Wham)</a></div>
+
+            <h4>⛄До Нового года осталось⛄</h4>
+            <script src="//megatimer.ru/get/1f03c11c87b92934824f565ff7a6ee47.js"></script>
+
+            <iframe src="https://scratch.mit.edu/projects/1219040937/embed" allowtransparency="true" width="600" height="500" frameborder="0" scrolling="no" allowfullscreen></iframe>
+           <iframe src="https://scratch.mit.edu/projects/621045634/embed" allowtransparency="true" width="600" height="500" frameborder="0" scrolling="no" allowfullscreen></iframe>
+           <h3 id="wishes">🎄Всем желаю успеха на Новый год🎄</h3>
+           <p>С Новым годом! Желаю, чтобы впереди ждали только яркие события, вдохновение для новых целей и громкий успех в каждом деле. Пусть всё задуманное обязательно сбудется!</p>
+           <img src = "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTtdZD13blwLpm2ZAUcan2xPGwsQ16ygAsH8boQM0M7ZR-2wtSJ" width="1100" height="1000"/>
+           <h1 id="soon">🎄Люди скоро Новый год🎄</h1>
+           <p>Один дома — культовая семейная комедия 1990 года, без которой сложно Посмотрите Один дома</p>
+           <iframe src="https://vk.ru/video_ext.php?oid=-219966194&id=456241403&hash=8db70c662a60695a" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+           <iframe src="https://vk.ru/video_ext.php?oid=-219966194&id=456241403&hash=8db70c662a60695a" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </main>
+    </body>
+</html>  
